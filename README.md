@@ -10,7 +10,7 @@ A WPF desktop app for building inspections: build a checklist of Pass, Fail and 
 
 ![Choosing Structural fills a ready-made checklist; a failed item is added, the inspection is submitted, then the history is opened, filtered, searched and one inspection is deleted](evidence/screenshots/bit-demo.gif)
 
-*The same demo as a [21-second video](evidence/demo/bit-demo.mp4).*
+*The same demo as a [30-second video](evidence/demo/bit-demo.mp4). Full write-up: [case study](https://ahmed20abozaid24-sudo.github.io/building-inspection-tracker/).*
 
 ## The problem
 
@@ -30,7 +30,7 @@ The assignment: a small inspection tool for site engineers. An inspector records
 
 **Inspection History tab**
 
-- One row per inspection: a ☑ or ☒ icon, project, type, pass rate, date and a **Delete** button.
+- One row per inspection: a ☑ or ☒ icon, project, type, pass rate, date and a **Delete** button. The rate is green from 80 %, orange from 50 % and red below.
 - Search by project name, and filter by type and by result. Everything applies as you type or choose.
 - The selected inspection's items appear in a details panel, with **Export to TXT**.
 - A summary of the rows shown: the number of inspections and their average pass rate.
@@ -84,7 +84,7 @@ The search matches the project name, ignoring case. The type and result filters 
 === AEC BUILDING INSPECTION REPORT ===
 Project Name: Sample Site
 Inspector: Inspector A
-Date: 2026-12-10
+Date: 2026-12-14
 Type: Structural
 Final Result: Failed (75.0%)
 --------------------------------------
@@ -95,7 +95,7 @@ Final Result: Failed (75.0%)
 - Waterproofing | Status: N/A | Notes: Not applicable
 ```
 
-The date uses the computer's short date format.
+Every date, on screen and in the report, is written as `yyyy-MM-dd`.
 
 ## Architecture (MVVM)
 
@@ -111,12 +111,12 @@ flowchart LR
 - **View models.** `NewInspectionViewModel` and `HistoryViewModel` derive from `ViewModelBase`, whose `SetProperty` raises a change only when a value really changes.
 - **Commands.** All six commands use one `RelayCommand` class. Its `CanExecute` rule is re-checked through `CommandManager.RequerySuggested`, which is how Add Item, Submit and Export turn on and off by themselves.
 - **Models.** `Inspection` and `InspectionItem` raise property changes. `Inspection` works out its pass rate, result and icon, and recalculates them when items are added or removed.
-- **View.** The code-behind only loads the three sample inspections and sets the two DataContexts. The XAML has no `Click=` handler. Three `DataTemplate`s draw the checklist, the history rows and the details, and three styles in `Window.Resources` give the buttons and text their look.
+- **View.** The code-behind only loads the three sample inspections and sets the two DataContexts. The XAML has no `Click=` handler. Three `DataTemplate`s draw the checklist, the history rows and the details, and seven styles in `Window.Resources` give the buttons and text their look.
 
 ## How it is checked
 
 - Builds with 0 errors. The 29 warnings are all nullable-reference warnings: the project turns nullable checking on and the code was not written for it. None of them changes the behaviour.
-- A small test program built against the app calls the real models and view models: **42 checks, all passing**. They cover the sample data, the rate rule (exactly 80 % passes, N/A changes nothing), every filter and the search, Add Item, the ready-made lists, the live counts, Submit and its guards, Clear All, Remove, Delete and the export guard.
+- A small test program built against the app calls the real models and view models: **45 checks, all passing**. They cover the sample data, the rate rule (exactly 80 % passes, N/A changes nothing), the colour bands, the date format, every filter and the search, Add Item, the ready-made lists, the live counts, Submit and its guards, Clear All, Remove, Delete and the export guard.
 - An on-screen run drives the real window through UI Automation, from an empty form through Submit, the filters, Export and Delete, and every number on screen was checked against the expected one.
 - Every image above was captured from the running app. The three sample inspections are the examples printed in the assignment. `Sample Site` and `Inspector A` are invented.
 
@@ -128,10 +128,7 @@ flowchart LR
 - The search covers the project name only.
 - Export covers the one selected inspection, as text. Export errors show no message: a project name with `/` or `:` writes nothing, and an existing report with the same name is overwritten.
 - Delete has no confirmation step.
-- The history shows dates as `M/D/YYYY`, while the date picker and the report use the computer's format.
-- The pass rate in the history has no colour of its own; only the ☑ / ☒ icon is green or red.
-- At the default window size (1100 × 750) the `Filter by Result` box is cut off at the right edge. Disabled buttons are hard to see.
-- The side menu (Inspections, Reports, Settings) is a placeholder and does nothing. The footer names an invented company.
+- The side menu (Inspections, Reports, Settings) is a placeholder and does nothing.
 
 ---
 
