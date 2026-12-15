@@ -12,6 +12,8 @@ A WPF desktop app for building inspections: build a checklist of Pass, Fail and 
 
 *The same demo as a [30-second video](evidence/demo/bit-demo.mp4). Full write-up: [case study](https://ahmed20abozaid24-sudo.github.io/building-inspection-tracker/).*
 
+**[Watch the full walkthrough on YouTube](https://youtu.be/sOHVyjohOjE)** (1:11, 4K, silent, with on-screen captions).
+
 ## The problem
 
 The assignment: a small inspection tool for site engineers. An inspector records a project, an inspection type and a checklist of items, each marked Pass, Fail or N/A. The app works out the result, and a second screen lists every inspection for review. The real goal was the structure: two screens that share one list of inspections through MVVM, with no click handlers in the window's code.
