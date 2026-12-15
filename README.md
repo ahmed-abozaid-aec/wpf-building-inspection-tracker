@@ -111,12 +111,12 @@ flowchart LR
 - **View models.** `NewInspectionViewModel` and `HistoryViewModel` derive from `ViewModelBase`, whose `SetProperty` raises a change only when a value really changes.
 - **Commands.** All six commands use one `RelayCommand` class. Its `CanExecute` rule is re-checked through `CommandManager.RequerySuggested`, which is how Add Item, Submit and Export turn on and off by themselves.
 - **Models.** `Inspection` and `InspectionItem` raise property changes. `Inspection` works out its pass rate, result and icon, and recalculates them when items are added or removed.
-- **View.** The code-behind only loads the three sample inspections and sets the two DataContexts. The XAML has no `Click=` handler. Three `DataTemplate`s draw the checklist, the history rows and the details, and seven styles in `Window.Resources` give the buttons and text their look.
+- **View.** The code-behind only loads the three sample inspections, sets the two DataContexts and shows the message of a failed export. The XAML has no `Click=` handler. Three `DataTemplate`s draw the checklist, the history rows and the details, and seven styles in `Window.Resources` give the buttons and text their look.
 
 ## How it is checked
 
-- Builds with 0 errors. The 29 warnings are all nullable-reference warnings: the project turns nullable checking on and the code was not written for it. None of them changes the behaviour.
-- A small test program built against the app calls the real models and view models: **45 checks, all passing**. They cover the sample data, the rate rule (exactly 80 % passes, N/A changes nothing), the colour bands, the date format, every filter and the search, Add Item, the ready-made lists, the live counts, Submit and its guards, Clear All, Remove, Delete and the export guard.
+- Builds with 0 errors and 0 warnings, with nullable reference checking on.
+- A small test program built against the app calls the real models and view models: **45 checks, all passing**. They cover the sample data, the rate rule (exactly 80 % passes, N/A changes nothing), the colour bands, the date format, every filter and the search, Add Item, the ready-made lists, the live counts, Submit and its guards, Clear All, Remove, Delete, the export guard and a failed export.
 - An on-screen run drives the real window through UI Automation, from an empty form through Submit, the filters, Export and Delete, and every number on screen was checked against the expected one.
 - Every image above was captured from the running app. The three sample inspections are the examples printed in the assignment. `Sample Site` and `Inspector A` are invented.
 
@@ -126,7 +126,7 @@ flowchart LR
 - Items cannot be edited after they are added, only removed.
 - Choosing a type does not replace a checklist that already has items. Finishing and Electrical have no ready-made items.
 - The search covers the project name only.
-- Export covers the one selected inspection, as text. Export errors show no message: a project name with `/` or `:` writes nothing, and an existing report with the same name is overwritten.
+- Export covers the one selected inspection, as text. If the report cannot be saved, a message says so; characters Windows does not allow in a file name become `_`. An existing report with the same name is overwritten.
 - Delete has no confirmation step.
 - The side menu (Inspections, Reports, Settings) is a placeholder and does nothing.
 
