@@ -10,7 +10,7 @@ A WPF desktop app for building inspections: build a checklist of Pass, Fail and 
 
 ![Choosing Structural fills a ready-made checklist; a failed item is added, the inspection is submitted, then the history is opened, filtered, searched and one inspection is deleted](evidence/screenshots/bit-demo.gif)
 
-*The same demo as a [30-second video](evidence/demo/bit-demo.mp4). Full write-up: [case study](https://ahmed20abozaid24-sudo.github.io/building-inspection-tracker/).*
+*The same demo as a [30-second video](evidence/demo/bit-demo.mp4). Full write-up: [case study](https://ahmed-abozaid-aec.github.io/building-inspection-tracker/).*
 
 **[Watch the full walkthrough on YouTube](https://youtu.be/sOHVyjohOjE)** (1:11, 4K, silent, with on-screen captions).
 
@@ -134,4 +134,4 @@ flowchart LR
 
 ---
 
-[Ahmed Abozaid](https://github.com/ahmed20abozaid24-sudo) · BIM Developer · [Portfolio](https://ahmed20abozaid24-sudo.github.io/) · Project documentation only. Source code is not included.
+[Ahmed Abozaid](https://github.com/ahmed-abozaid-aec) · BIM Developer · [Portfolio](https://ahmed-abozaid-aec.github.io/) · Project documentation only. Source code is not included.
