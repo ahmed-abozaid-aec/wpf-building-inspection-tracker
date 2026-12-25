@@ -6,7 +6,7 @@
 
 A WPF desktop app for building inspections: build a checklist of Pass, Fail and N/A items with a live pass rate, submit it, then search, filter and export the inspection history.
 
-*Individual project. ITI BIM Automation Developer program, WPF final project (March 2026). .NET 10, no NuGet packages.*
+*Individual project. ITI BIM Automation Development Track, WPF final project (March 2026). .NET 10, no NuGet packages.*
 
 ![Choosing Structural fills a ready-made checklist; a failed item is added, the inspection is submitted, then the history is opened, filtered, searched and one inspection is deleted](evidence/screenshots/bit-demo.gif)
 
