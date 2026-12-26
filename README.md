@@ -25,7 +25,7 @@ The assignment: a small inspection tool for site engineers. An inspector records
 **New Inspection tab**
 
 - Project name, inspector name, inspection type (Structural, MEP, Safety, Finishing, Electrical) and a date, today by default.
-- Adds checklist items with a status and notes, and removes them. Pass shows green, Fail red, N/A grey.
+- Adds checklist items with a status and notes, and removes them. Pass shows green, Fail red, N/A gray.
 - Live counts under the list: items, Pass, Fail, N/A and the pass rate.
 - **Add Item** is enabled only when the item has a name. **Submit Inspection** is enabled only when the project, inspector and type are filled in and the checklist has at least one item.
 - Submit adds the inspection to the history and clears the form. **Clear All** empties it without submitting.
@@ -120,7 +120,7 @@ flowchart LR
 ## How it is checked
 
 - Builds with 0 errors and 0 warnings, with nullable reference checking on.
-- A small test program built against the app calls the real models and view models: **45 checks, all passing**. They cover the sample data, the rate rule (exactly 80 % passes, N/A changes nothing), the colour bands, the date format, every filter and the search, Add Item, the ready-made lists, the live counts, Submit and its guards, Clear All, Remove, Delete, the export guard and a failed export.
+- A small test program built against the app calls the real models and view models: **45 checks, all passing**. They cover the sample data, the rate rule (exactly 80 % passes, N/A changes nothing), the color bands, the date format, every filter and the search, Add Item, the ready-made lists, the live counts, Submit and its guards, Clear All, Remove, Delete, the export guard and a failed export.
 - An on-screen run drives the real window through UI Automation, from an empty form through Submit, the filters, Export and Delete, and every number on screen was checked against the expected one.
 - Every image above was captured from the running app. The three sample inspections are the examples printed in the assignment. `Sample Site` and `Inspector A` are invented.
 
